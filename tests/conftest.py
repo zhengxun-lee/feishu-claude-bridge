@@ -3,10 +3,10 @@ from unittest.mock import Mock
 
 import pytest
 
-from bridge_v2.feishu import Transport, dispatcher
-from bridge_v2.local import Grant
-from bridge_v2.service import Bridge
-from bridge_v2.session import Refused, Snapshot
+from bridge.feishu import Transport, dispatcher
+from bridge.local import Grant
+from bridge.service import Bridge
+from bridge.session import Refused, Snapshot
 from experiments.feishu_replay import APP, OWNER, Phone
 
 

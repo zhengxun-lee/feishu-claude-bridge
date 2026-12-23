@@ -1,9 +1,9 @@
 import json
 import uuid
 
-from bridge_v2.hook import emit
-from bridge_v2.local import hook_config
-from bridge_v2.runtime import listener
+from bridge.hook import emit
+from bridge.local import hook_config
+from bridge.runtime import listener
 
 
 def test_tool_hook_filters_before_socket(tmp_path):

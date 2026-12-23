@@ -5,7 +5,7 @@ import pytest
 import yaml
 from lark_oapi.api.im.v1 import P2ImMessageReceiveV1
 
-from bridge_v2.pair import save, sender
+from bridge.pair import save, sender
 
 SOURCE = 'feishu:\n  app_id: "cli_demo"\n  app_secret: "placeholder"\nsecurity:\n  allowed_user_ids:\n    - ""  # owner\n'
 

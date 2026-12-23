@@ -21,4 +21,4 @@
 
 ## 飞书展示
 
-最终回复使用[飞书消息的 post / md](https://open.feishu.cn/document/server-docs/im-v1/message-content-description/create_json?lang=zh-CN)，执行状态和操作按钮使用交互卡片。终端截图和日志不会自动发往聊天。查看[手机阅读效果](../../README.md#手机上能做什么)或[分段规则](feishu.md#在手机上读长回复)。
+最终回复使用[飞书消息的 post / md](https://open.feishu.cn/document/server-docs/im-v1/message-content-description/create_json?lang=zh-CN)，执行状态和操作按钮使用交互卡片。终端截图和日志不会自动发往聊天。查看[手机阅读效果](../README.md#手机上能做什么)或[分段规则](feishu.md#在手机上读长回复)。

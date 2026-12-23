@@ -2,8 +2,8 @@
 
 import subprocess
 
-from bridge_v2.local import hook_config, share
-from bridge_v2.review import identity
+from bridge.local import hook_config, share
+from bridge.review import identity
 
 from .feishu_replay import APP, OWNER, connected_phone
 from .replay import (

@@ -1,4 +1,4 @@
-from bridge_v2.reader import chunks, outline
+from bridge.reader import chunks, outline
 
 
 def test_directory_splits_large_code_chapter_at_subheadings():

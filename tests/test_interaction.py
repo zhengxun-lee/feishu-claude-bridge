@@ -7,10 +7,10 @@ from unittest.mock import Mock
 
 import pytest
 
-from bridge_v2.decisions import hook_output, proposal
-from bridge_v2.hook import emit
-from bridge_v2.local import hook_config
-from bridge_v2.runtime import listener
+from bridge.decisions import hook_output, proposal
+from bridge.hook import emit
+from bridge.local import hook_config
+from bridge.runtime import listener
 
 QUESTION = {
     "question": "选一个框架",

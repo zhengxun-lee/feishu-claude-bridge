@@ -4,7 +4,7 @@
 
 - [技术选型与源码对比](research.md)
 - [架构与故障处理](design.md)
-- [本地控制器](../../bridge_v2/control.py) · [回放程序](../../experiments/replay.py) · [会话测试](../../tests/test_session.py)
+- [本地控制器](../bridge/control.py) · [回放程序](../experiments/replay.py) · [会话测试](../tests/test_session.py)
 
 ## 在本机复现
 
@@ -39,19 +39,19 @@ uv pip install -r requirements-dev.txt
 
 ```bash
 export PYTHONPATH="$HOME/feishu-claude-bridge"
-python3 -m bridge_v2.control start
+python3 -m bridge.control start
 ```
 
 第二个终端在仓库根目录执行以下命令。把列表第一列的完整 UUID 填入变量。
 
 ```bash
-python3 -m bridge_v2.control list
+python3 -m bridge.control list
 sid='填入完整 UUID'
-python3 -m bridge_v2.control show "$sid"
-python3 -m bridge_v2.control send "$sid" '概括上一个回答'
-python3 -m bridge_v2.control interrupt "$sid"  # 仅在 busy 时使用
+python3 -m bridge.control show "$sid"
+python3 -m bridge.control send "$sid" '概括上一个回答'
+python3 -m bridge.control interrupt "$sid"  # 仅在 busy 时使用
 ```
 
-电脑端用 tmux 的 Ctrl+B、D 分离，重新连接可运行 `python3 -m bridge_v2.control attach "$sid"`。在原 Claude Code 里用 `/exit` 结束。控制器只在 `~/.cache/feishu-bridge-lab/<UUID>/` 保存绑定信息与空锁文件，结束后这些小文件仍会保留。Claude Code 自身的会话留存策略不变。
+电脑端用 tmux 的 Ctrl+B、D 分离，重新连接可运行 `python3 -m bridge.control attach "$sid"`。在原 Claude Code 里用 `/exit` 结束。控制器只在 `~/.cache/feishu-bridge-lab/<UUID>/` 保存绑定信息与空锁文件，结束后这些小文件仍会保留。Claude Code 自身的会话留存策略不变。
 
 **请不要把本地控制器直接暴露给网络。** 它仅支持本机 Linux 单用户环境，短消息限 45 个可打印字符且不允许换行。show 会显示终端可见区域，可能包含敏感内容。本地控制器仅操作受管终端。要在手机上审核编辑或回答问题，请按[飞书交互指南](feishu.md#手机回答问题和审核编辑)开启对应权限。界面识别依赖本次 CLI 的提示符布局。若回显不匹配，程序不会自动按 Enter 或重试，应在电脑端查看草稿。两个控制进程使用文件锁，但电脑键盘与控制器之间仍存在竞态。

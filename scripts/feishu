@@ -10,5 +10,5 @@ fi
 exec "$python_bin" -I -c '
 import runpy, sys
 sys.path.insert(0, sys.argv.pop(1))
-runpy.run_module("bridge_v2", run_name="__main__", alter_sys=True)
+runpy.run_module("bridge", run_name="__main__", alter_sys=True)
 ' "$bridge_dir" "$@"

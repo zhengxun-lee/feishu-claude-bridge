@@ -16,9 +16,9 @@ uv pip install -r requirements-dev.txt
 .venv/bin/python -m experiments.interaction_replay
 ```
 
-[飞书回放](../../experiments/feishu_replay.py) 在同一临时目录启动两个真实 Claude Code，使用本机模拟模型、飞书 SDK 事件解析与请求构造、内存消息收发端。测试只在临时 HOME 里运行，不连接飞书，不使用个人模型凭证。回放检查手机接管后中文续问保留上文、电脑强制收回后旧草稿失效、原终端继续同一上下文、运行中再次接管、重复确认、等待提问、电脑端作答、计时刷新后中断、切换会话、旧按钮拒绝、只读会话的章节下拉选择、全文按钮与本地撤销。回放偶尔在等待本地回复时超时，复跑通过，原因尚未定位。
+[飞书回放](../experiments/feishu_replay.py) 在同一临时目录启动两个真实 Claude Code，使用本机模拟模型、飞书 SDK 事件解析与请求构造、内存消息收发端。测试只在临时 HOME 里运行，不连接飞书，不使用个人模型凭证。回放检查手机接管后中文续问保留上文、电脑强制收回后旧草稿失效、原终端继续同一上下文、运行中再次接管、重复确认、等待提问、电脑端作答、计时刷新后中断、切换会话、旧按钮拒绝、只读会话的章节下拉选择、全文按钮与本地撤销。回放偶尔在等待本地回复时超时，复跑通过，原因尚未定位。
 
-[双端交互回放](../../experiments/interaction_replay.py) 使用真实 CLI、真实 Hook 和模拟飞书、模拟模型，检查手机重复确认、电脑抢先作答、旧确认按钮失效。随后在临时项目中拒绝一次编辑、允许一次编辑，直接核对两个样本文件的内容。手机交还控制后，再通过变更卡区分两个样本的暂存区和工作区差异。联调期间出现过等待首张选项卡超时，随后连续四轮回放通过，未确认原始超时的根因。绑定后的事件筛选与过期检查已改用本机单调时钟，并补充了系统时间前跳和回拨测试。
+[双端交互回放](../experiments/interaction_replay.py) 使用真实 CLI、真实 Hook 和模拟飞书、模拟模型，检查手机重复确认、电脑抢先作答、旧确认按钮失效。随后在临时项目中拒绝一次编辑、允许一次编辑，直接核对两个样本文件的内容。手机交还控制后，再通过变更卡区分两个样本的暂存区和工作区差异。联调期间出现过等待首张选项卡超时，随后连续四轮回放通过，未确认原始超时的根因。绑定后的事件筛选与过期检查已改用本机单调时钟，并补充了系统时间前跳和回拨测试。
 
 ## 配置飞书应用机器人
 
@@ -88,7 +88,7 @@ export FEISHU_APP_SECRET
 
 ```bash
 cd ~/feishu-claude-bridge
-.venv/bin/python -m bridge_v2.control list
+.venv/bin/python -m bridge.control list
 ./scripts/feishu revoke '替换为完整会话UUID'
 ```
 
@@ -101,11 +101,11 @@ cd ~/feishu-claude-bridge
 
 ```bash
 cd ~/feishu-claude-bridge
-.venv/bin/python -m bridge_v2.control list
+.venv/bin/python -m bridge.control list
 sid='替换为完整会话UUID'
 ./scripts/feishu reclaim "$sid"
 # 如果原终端已分离，重新连接同一个 tmux 会话
-.venv/bin/python -m bridge_v2.control attach "$sid"
+.venv/bin/python -m bridge.control attach "$sid"
 # 需要再次允许手机接管时，在电脑端运行
 ./scripts/feishu allow-mobile "$sid"
 ```

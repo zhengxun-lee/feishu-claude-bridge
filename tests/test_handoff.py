@@ -3,8 +3,8 @@ from dataclasses import asdict
 
 import pytest
 
-from bridge_v2.handoff import set_locked
-from bridge_v2.session import Snapshot
+from bridge.handoff import set_locked
+from bridge.session import Snapshot
 
 
 def local_folder(rig):

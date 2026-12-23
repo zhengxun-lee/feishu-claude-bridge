@@ -3,9 +3,9 @@ from unittest.mock import Mock
 
 import pytest
 
-from bridge_v2.__main__ import settings
-from bridge_v2.feishu import Transport, dispatcher, posts
-from bridge_v2.service import Bridge
+from bridge.__main__ import settings
+from bridge.feishu import Transport, dispatcher, posts
+from bridge.service import Bridge
 from experiments.feishu_replay import APP, OWNER
 
 

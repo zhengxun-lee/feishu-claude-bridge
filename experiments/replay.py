@@ -14,8 +14,8 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from bridge_v2.control import recover, start
-from bridge_v2.session import Refused, single_writer
+from bridge.control import recover, start
+from bridge.session import Refused, single_writer
 
 
 class ModelFixture(BaseHTTPRequestHandler):
@@ -205,7 +205,7 @@ def exercise(agent, server, project):
     # Terminal B is an independent client, with no in-memory reference to A.
     def controller(*args):
         return subprocess.run(
-            [sys.executable, "-m", "bridge_v2.control", *args],
+            [sys.executable, "-m", "bridge.control", *args],
             cwd=Path(__file__).resolve().parents[1],
             env=agent.env,
             text=True,

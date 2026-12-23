@@ -11,7 +11,7 @@
   <a href="#快速开始">快速开始</a> ·
   <a href="#手机上能做什么">手机演示</a> ·
   <a href="#一次确认如何到达原终端">工作原理</a> ·
-  <a href="docs/v2/feishu.md">完整手册</a>
+  <a href="docs/feishu.md">完整手册</a>
 </p>
 
 <table align="center">
@@ -76,7 +76,7 @@ uv pip install -r requirements.txt
 (umask 077 && cp -n config.example.yaml config.yaml)
 ```
 
-在飞书自建应用中启用机器人，配置私聊收发消息和更新卡片的权限。选择长连接，订阅 `im.message.receive_v1` 和 `card.action.trigger`，并发布到自己的可用范围。需要先建立连接才能保存订阅时，运行下一步的配对命令后再回到后台保存。详见[飞书配置和事件订阅](docs/v2/feishu.md#配置飞书应用机器人)。
+在飞书自建应用中启用机器人，配置私聊收发消息和更新卡片的权限。选择长连接，订阅 `im.message.receive_v1` 和 `card.action.trigger`，并发布到自己的可用范围。需要先建立连接才能保存订阅时，运行下一步的配对命令后再回到后台保存。详见[飞书配置和事件订阅](docs/feishu.md#配置飞书应用机器人)。
 
 在本地 `config.yaml` 中填写 `feishu.app_id` 和 `feishu.app_secret`。首次配对保留 `security.allowed_user_ids: []`。请勿提交凭证。
 
@@ -92,7 +92,7 @@ uv pip install -r requirements.txt
 ./scripts/feishu serve
 ```
 
-保持服务运行。也可以使用[环境变量配置](docs/v2/feishu.md#配置飞书应用机器人)。
+保持服务运行。也可以使用[环境变量配置](docs/feishu.md#配置飞书应用机器人)。
 
 ### 3. 在终端 B 共享一个会话
 
@@ -133,19 +133,19 @@ cd "$demo_dir" && "$bridge" start --name 手机试用 --replies --control
 手机连续 15 分钟没有控制操作会自动交还。电脑键盘始终可用，请避免两端同时输入。手机不在身边时，可在桥接项目根目录的另一个终端运行以下命令。
 
 ```bash
-.venv/bin/python -m bridge_v2.control list
+.venv/bin/python -m bridge.control list
 ./scripts/feishu reclaim '替换为完整会话UUID'
 ```
 
-`reclaim` 保留查看权限，阻止手机重新接管。`allow-mobile` 恢复接管资格，`revoke` 完全撤销共享。更详细的操作见[控制交接](docs/v2/feishu.md#在电脑和手机之间交接)、[编辑审批](docs/v2/feishu.md#手机回答问题和审核编辑)和[多文件审查](docs/v2/feishu.md#审查多文件变更)。
+`reclaim` 保留查看权限，阻止手机重新接管。`allow-mobile` 恢复接管资格，`revoke` 完全撤销共享。更详细的操作见[控制交接](docs/feishu.md#在电脑和手机之间交接)、[编辑审批](docs/feishu.md#手机回答问题和审核编辑)和[多文件审查](docs/feishu.md#审查多文件变更)。
 
 ## 一次确认如何到达原终端
 
 | 容易出错的场景 | 实现 |
 | --- | --- |
-| 飞书重复投递同一次确认 | [事件处理](bridge_v2/service.py)先在 SQLite 登记事件 ID，再处理操作。无法确定是否已提交时，不自动重发输入。 |
-| 手机预览后，电脑已经切换了任务 | [会话控制器](bridge_v2/session.py)核对进程、输入框和回显，[交接逻辑](bridge_v2/handoff.py)让收回控制前的旧授权失效。 |
-| 手机还在查看差异，电脑又改了文件 | [变更审查](bridge_v2/review.py)按路径、分区和补丁指纹复核。内容变化时要求刷新，未变化的项保留展开进度。 |
+| 飞书重复投递同一次确认 | [事件处理](bridge/service.py)先在 SQLite 登记事件 ID，再处理操作。无法确定是否已提交时，不自动重发输入。 |
+| 手机预览后，电脑已经切换了任务 | [会话控制器](bridge/session.py)核对进程、输入框和回显，[交接逻辑](bridge/handoff.py)让收回控制前的旧授权失效。 |
+| 手机还在查看差异，电脑又改了文件 | [变更审查](bridge/review.py)按路径、分区和补丁指纹复核。内容变化时要求刷新，未变化的项保留展开进度。 |
 
 服务重启后要重新发送 `/sessions`。未发出的正文和未确认操作不会恢复。终端状态识别依赖 CLI 版本，遇到无法确认的状态，请回到电脑处理。
 
@@ -170,4 +170,4 @@ uv pip install -r requirements-dev.txt
 
 第一组检查同会话续问、电脑收回和旧按钮失效。第二组在临时 Git 仓库里实际拒绝一次编辑、允许一次编辑，再检查文件内容和交还后的只读审查。回放不覆盖飞书租户配置、真实模型行为和客户端渲染。
 
-[回放环境与已知限制](docs/v2/feishu.md#先跑离线验收) · [本地回放结果](docs/v2/README.md) · [技术选型](docs/v2/research.md) · [架构与故障处理](docs/v2/design.md)
+[回放环境与已知限制](docs/feishu.md#先跑离线验收) · [本地回放结果](docs/replay.md) · [技术选型](docs/research.md) · [架构与故障处理](docs/design.md)

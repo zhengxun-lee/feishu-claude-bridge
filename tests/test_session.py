@@ -7,8 +7,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from bridge_v2.control import register, registry
-from bridge_v2.session import ManagedSession, Refused, Snapshot
+from bridge.control import register, registry
+from bridge.session import ManagedSession, Refused, Snapshot
 from experiments.replay import choose_demo_option
 
 
@@ -121,7 +121,7 @@ def test_old_question_cannot_answer_a_new_one(agent, monkeypatch):
 
 
 def test_bridge_settings_do_not_reach_cli():
-    from bridge_v2.control import session_env
+    from bridge.control import session_env
 
     env = {
         "FEISHU_APP_ID": "cli_demo",

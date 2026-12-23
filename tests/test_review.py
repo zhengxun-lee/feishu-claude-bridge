@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import pytest
 
-from bridge_v2 import review
+from bridge import review
 
 
 def git(root, *args):

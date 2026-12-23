@@ -6,10 +6,10 @@ import uuid
 from contextlib import contextmanager
 from types import SimpleNamespace
 
-from bridge_v2.feishu import Transport, dispatcher
-from bridge_v2.handoff import set_locked
-from bridge_v2.local import Local, hook_config, share
-from bridge_v2.runtime import Worker, listener
+from bridge.feishu import Transport, dispatcher
+from bridge.handoff import set_locked
+from bridge.local import Local, hook_config, share
+from bridge.runtime import Worker, listener
 
 from .replay import (
     choose_demo_option,

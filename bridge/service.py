@@ -267,7 +267,7 @@ class Bridge:
             if not grants:
                 self.say(
                     r.chat,
-                    "没有在线的共享会话，请在电脑端运行 python -m bridge_v2 start。",
+                    "没有在线的共享会话，请在电脑端运行 python -m bridge start。",
                 )
                 return
             nonce = token()
