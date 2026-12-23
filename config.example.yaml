@@ -1,34 +1,8 @@
+# 复制到 config.yaml 后填写飞书自建应用凭证。不要提交 config.yaml。
 feishu:
   app_id: "FEISHU_APP_ID"
   app_secret: "FEISHU_APP_SECRET"
 
-  max_message_length: 3500
-  send_retry_times: 3
-  send_retry_interval_seconds: 0.8
-
-claude:
-  fallback_project_dir: "~"
-  timeout_seconds: 300
-  max_turns: 5
-  output_format: "text"
-  verbose: false
-  max_concurrent_runs: 4
-  permission_mode: "default"
-
-mobile:
-  short_reply_default: true
-  short_reply_lines: 6
-  auto_status_cards: false
-  quick_actions_after_reply: false
-
-storage:
-  persist_sessions: false
-  persist_tasks: false
-  persist_pending_messages: false
-
 security:
+  # 首次运行 ./scripts/feishu pair 时保持为空。配对成功后只允许本人。
   allowed_user_ids: []
-
-paths:
-  allowed_roots:
-    - "~"

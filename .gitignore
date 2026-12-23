@@ -2,11 +2,15 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
 .mypy_cache/
 
 # Local config / secrets
 config.yaml
-config.local.yaml
+config.yml
+config.*.yaml
+!config.example.yaml
+*.local.yml
 *.local.yaml
 .env
 .env.*
@@ -54,3 +58,15 @@ htmlcov/
 
 # Logs
 *.log
+
+# Local service metadata
+.runtime/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.sock
+*.pem
+*.key
+*.p12
+config.yaml.*
